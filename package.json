@@ -6,6 +6,7 @@
   "scripts": {
     "dev": "vite --host 127.0.0.1",
     "build": "vite build",
+    "postbuild": "node --input-type=commonjs -e \"if (process.env.RENDER === 'true') require('node:fs').cpSync('dist', 'main', { recursive: true })\"",
     "preview": "vite preview --host 127.0.0.1",
     "test": "node --test tests/story.test.mjs"
   },
